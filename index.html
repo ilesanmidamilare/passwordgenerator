@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/e60d3457ef.js" crossorigin="anonymous"></script>
+    <script defer src="./script.js"></script>
+    <!-- <script defer src="./test.js"></script> -->
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    <div class="heading">Password Generator</div>
+    <div class="pwd-generator__wrapper">
+        <div class="pwd-generated__wrapper">
+            <input type="text" class="pwd-generated__value" value="" data-generated-password >
+            <i class="fa-regular fa-copy pwd-generated__copy-icon" data-copy-icon></i>
+            <small data-copied-msg class="copied-msg"></small>
+        </div>
+
+        <form class="pwd-options__wrapper" data-form>
+            <div class="pwd-option__length">
+                <div>Character Length</div>
+                <div data-pwd="Character-length"></div>
+            </div>
+
+            <div class="pwd-option__slider">
+                <input type="range" min="1" max="20" value="50">
+                <small data-slider-error></small>
+            </div>
+            
+            <div class="pwd-option__include">
+                <input type="checkbox" value="uppercase">
+                <label> Include Uppercase Letter</label>
+            </div>
+
+            <div class="pwd-option__include">
+                <input type="checkbox" value="lowercase">
+                <label> Include Lowercase Letter</label>
+            </div>
+
+            <div class="pwd-option__include">
+                <input type="checkbox" value="number">
+                <label> Include Number</label>
+            </div>
+
+            <div class="pwd-option__include">
+                <input type="checkbox" value="symbol">
+                <label> Include Symbols</label>
+            </div>
+
+            <small data-input-error></small>
+
+            <div class="pwd-strength__wrapper">
+                <div class="pwd-strength__title">strength</div>
+                <div class="pwd-strength-bars__wrapper" data-bar-wrapper>
+                    <div class="pwd-strength-bars__title" data-pwd-strength-display></div>
+                    <div class="pwd-strength-bars">
+                        <div class="pwd-strength-bar weak medium strong " data-bar></div>
+                        <div class="pwd-strength-bar medium strong" data-bar></div>
+                        <div class="pwd-strength-bar strong" data-bar></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="pwd-generator-btn">Generate</button> 
+        </form>
+    </div>
+</body>
+</html>

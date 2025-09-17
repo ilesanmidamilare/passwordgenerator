@@ -1,0 +1,206 @@
+@use 'sass:color';
+
+@import 'reset';
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;500&display=swap');
+
+
+
+$black : hsl(0, 0%, 0%);
+$dark-grey: hsl(0, 0%, 12%);
+$green: hsl(120, 98%, 83%);
+$white: hsl(0, 0%, 80%);
+$grey: rgb(192, 190, 190);
+
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.4rem;
+    background-color: $black;
+    color: $white;
+    font-weight: 300;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+}
+
+.heading {
+    font-weight: 500;
+    font-size: 2rem;
+    color: $grey;
+    margin-bottom: 1.5rem;
+}
+
+.copied-msg {
+    position: absolute;
+    top: -11px;
+    right: 15px;
+}
+
+.pwd-generator__wrapper {
+    width: 35rem;
+    position: relative;
+}
+
+.pwd-generated {
+    &__wrapper {
+        box-shadow: 1px 1px 5px 1px rgb(75, 73, 73, .4);
+        background-color: $dark-grey;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__value {
+        font-weight: 500;
+        font-size: 2rem;
+        background-color: $dark-grey;
+        color: #ffffff;
+        border: none;
+        outline: none;
+    }
+
+    &__copy-icon {
+        color: $green;
+        padding: 1rem 1.2rem;
+        border-radius: 50%;
+
+        &:hover{
+            padding: 1rem 1.2rem;
+            border-radius: 50%;
+            background-color: lighten($dark-grey,  10%);
+            cursor: pointer;
+        }
+    }
+}
+
+
+.pwd-options__wrapper {
+    box-shadow: 1px 1px 5px 1px rgb(75, 73, 73, .4);
+    background-color: $dark-grey;
+    margin-top: 1.5rem;
+   padding: 2rem;
+
+}
+
+.pwd-option {
+    &__length {
+        display: flex;
+        justify-content: space-between;
+    
+        & > :last-child {
+            color: $green;
+            font-weight: 500;
+            font-size: 1.5rem;
+        }
+    }
+
+    &__include input {
+        accent-color: $green;
+    }
+
+    &__slider{
+        width: 100%;
+        margin-block: 1.5rem;
+        position: relative;
+
+        & > [type="range"] {
+            -webkit-appearance: none; 
+            appearance: none;
+            width: 100%;
+            height: .5rem;
+            // background: $black;
+            outline: none; 
+            opacity: 0.7; 
+            -webkit-transition: .2s; 
+            transition: opacity .2s;
+        
+            &:hover {
+                opacity: 1; 
+            }
+        
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none; 
+                // appearance: none;
+                width: 1.5rem; 
+                height: 1.5rem;
+                background: green;
+                cursor: pointer;
+                // border: none;
+                position: relative;
+                border-radius: 50%;
+                // transition: .3s;
+            }
+        
+            &::-moz-range-thumb {
+                width: 1.5rem; 
+                height: 1.5rem; 
+                background: white; 
+                border: none;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+
+.pwd-strength__wrapper {
+    background-color: $black;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    
+}
+
+.pwd-strength-bars__wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: .4rem;
+}
+
+.pwd-strength-bars {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.pwd-strength-bar {
+    width: .5rem;
+    height: 1.5rem;
+    margin-left: 2px;
+    border: 1px solid white;
+    // background: linear-gradient(90deg, green 50%, blue 50%);
+}
+
+.pwd-strength-bar .bgColor {
+    background-color: white;
+}
+
+.pwd-generator-btn {
+    background-color: $dark-grey;
+    width: 100%;
+    background-color: $green;
+    padding-block: 10px;
+    margin-top: 2rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pwd-generator-btn:hover {
+    background-color: lighten($green,  5%);
+}
+
+
+
+// input {
+//     accent-color: green;
+// }
